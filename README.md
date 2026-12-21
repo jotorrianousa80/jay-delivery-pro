@@ -32,3 +32,10 @@ As caixas recebem sugestão de sacola a cada 10 itens; a localização efetiva �
 `node tests/geo.test.cjs` verifica deduplicação, validação de resultados e preservação de caixas/marcações ao salvar coordenadas. A origem de geocodificação é https://geocoding.geo.census.gov/ e o mapa usa https://tile.openstreetmap.org/. Nenhum endereço privado deve fazer parte do código ou dos testes públicos.
 
 `node tests/route.test.cjs` verifica reordenação, custos assimétricos, origem/destino fixos, agrupamento e preservação dos números e marcações. O cálculo externo usa https://router.project-osrm.org/ e a alternativa de localização usa https://geocode.arcgis.com/. A versão 4.0 mantém a chave de dados local da versão anterior; não precisa apagar nem reinstalar o aplicativo.
+
+
+## Versão 4.2 — histórico e navegação
+
+Rotas concluídas podem ser guardadas no histórico local e restauradas com pacotes, posições no carro, conferências, entregas, configurações e desenho OSRM. Guardar e começar outra rota preserva os ajustes e só retira os pacotes da tela atual depois da gravação do histórico. As cópias automáticas atual e anterior usam IndexedDB; quando mais recentes que o estado principal, podem recuperar alterações na abertura. Nenhuma rota do histórico é removida automaticamente. A restauração de um backup arquiva a rota atual antes de substituí-la. Backup completo exporta e importa histórico, rota ativa e configurações. Limpar dados do navegador ou trocar de aparelho ainda exige o backup externo: não há sincronização em nuvem nem garantia de retenção pelo sistema operacional. A atualização mantém as chaves dos dados já existentes.
+
+Grupos x2, 2x, x3 e 3x em uma linha separada abaixo do número ou do endereço geram números consecutivos no mesmo endereço, para revisão. Por exemplo, 1487 x2 gera 1487 e 1488. Os botões Google Maps e Waze abrem o destino de cada parada ou pacote; Waze trabalha uma parada por vez. Paradas totalmente entregues saem da navegação sem apagar os pacotes. O cálculo continua heurístico, sem garantia de eliminar todos os retornos.
